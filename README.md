@@ -23,7 +23,7 @@ Chơi được trên máy tính và điện thoại. Trên điện thoại hãy 
 
 - **Chiến dịch 20 màn:** diệt quái, tìm chìa khóa, bật công tắc, giữ rương và đấu trùm.
 - **Hầm ngục:** càng xuống sâu càng khó, qua mỗi tầng được chọn một thẻ cường hóa.
-- **5 nhân vật** với chiêu riêng, kèm nâng cấp và trang phục mua bằng xu trong game.
+- **5 nhân vật**, mỗi người một lối chơi, kèm nâng cấp và trang phục mua bằng xu trong game.
 
 | Trong trận | Chọn thẻ ở hầm ngục |
 |---|---|
