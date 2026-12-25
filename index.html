@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Bom Ninja</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <link rel="icon" href="icon.png">
+    <style>
+        html, body { height: 100%; margin: 0; overflow: hidden; background: #0b1016; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+        #canvas { display: block; border: none; outline: none; }
+        .cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; box-sizing: border-box; text-align: center; background: #1d3044; color: #f2e3bd; font: 600 20px/1.5 system-ui, sans-serif; }
+        .cover img { width: 96px; height: 96px; border-radius: 20px; }
+        #rotate { display: none; z-index: 2; }
+        @media (pointer: coarse) and (orientation: portrait) { #rotate { display: flex; } }
+    </style>
+</head>
+<body oncontextmenu="return false">
+    <canvas id="canvas"></canvas>
+    <div id="loading" class="cover"><img src="icon.png" alt=""><span id="loadingText">Đang tải Bom Ninja…</span></div>
+    <div id="rotate" class="cover"><img src="icon.png" alt=""><span>Xoay ngang điện thoại để chơi</span></div>
+    <script>
+        // Phím chơi game không được cuộn trang (kể cả khi game nằm trong khung của trang khác)
+        window.addEventListener('keydown', function (e) {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Tab'].indexOf(e.key) >= 0) e.preventDefault();
+        });
+        // Điện thoại: lần chạm đầu tiên thì mở toàn màn hình và khóa ngang; máy không hỗ trợ thì bỏ qua
+        if (matchMedia('(pointer: coarse)').matches) {
+            window.addEventListener('touchend', function () {
+                var page = document.documentElement;
+                if (document.fullscreenElement || !page.requestFullscreen) return;
+                page.requestFullscreen().then(function () {
+                    return screen.orientation.lock('landscape');
+                }).catch(function () { });
+            }, { once: true, capture: true });
+        }
+        window.addEventListener('error', function () {
+            var text = document.getElementById('loadingText');
+            if (text) text.textContent = 'Không mở được game. Hãy tải lại trang hoặc thử trình duyệt khác.';
+        });
+        // Rời trang là game đã tự hủy; bấm Back quay lại thì phải mở mới
+        window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+        function showCrash(message) {
+            var box = document.createElement('div');
+            box.className = 'cover';
+            box.style.zIndex = 3;
+            box.style.userSelect = 'text';
+            box.textContent = 'Game gặp lỗi, hãy tải lại trang. Chi tiết: ' + message;
+            document.body.appendChild(box);
+        }
+        window.addEventListener('load', function () { main(); });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
